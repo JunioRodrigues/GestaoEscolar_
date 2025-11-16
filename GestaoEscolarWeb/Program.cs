@@ -11,8 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 // Confirmar página
-builder.Services.AddDbContext<EscolaContext>(options =>
-                options.UseSqlServer(builder.Configuration.GetConnectionString("EscolarContext")));
+builder.Services.AddDbContext<EscolaContext>(options =>options.UseSqlServer(builder.Configuration.GetConnectionString("EscolarContext")));
 
 // Configurte middleware for identity with default password
 builder.Services.AddIdentity<User, IdentityRole>(options =>
@@ -21,6 +20,12 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
     options.Password.RequireNonAlphanumeric = false;
     options.Password.RequireDigit = false;
     options.Password.RequireUppercase = false;
+
+    // Isto permite bolquear a conta se tentar entrar varias vezes, determinando o numero de tentativas, os minutos e tambem aplicar para os novos utilizadores
+    options.Lockout.MaxFailedAccessAttempts = 3;
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(2);
+    options.Lockout.AllowedForNewUsers = true;
+
 }).AddEntityFrameworkStores<EscolaContext>().AddDefaultTokenProviders();
 
 var app = builder.Build();
@@ -53,14 +58,14 @@ app.MapStaticAssets();
 
 
 app.MapAreaControllerRoute(
-    name:"admin",
-    areaName:"Admin",
-    pattern:"Admin/{controller=Home}/{action=Index}/{id?}"
+    name: "admin",
+    areaName: "Admin",
+    pattern: "Admin/{controller=Home}/{action=Index}/{id?}"
     );
 
 app.MapControllerRoute(
-    name:"login",
-    pattern:"{controller=Account}/{action=LogIn}"
+    name: "login",
+    pattern: "{controller=Account}/{action=LogIn}"
     );
 
 app.MapControllerRoute(

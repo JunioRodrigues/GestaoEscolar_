@@ -38,7 +38,8 @@ namespace GestaoEscolarWeb.Controllers
         {
             if (ModelState.IsValid)
             {
-                var result = await _signInManager.PasswordSignInAsync(model.UserName, model.Password, isPersistent: false, lockoutOnFailure: false);
+                var result = await _signInManager.PasswordSignInAsync(model.UserName, model.Password, isPersistent: false, lockoutOnFailure: true);
+
 
                 if (result.Succeeded)
                 {
@@ -50,6 +51,15 @@ namespace GestaoEscolarWeb.Controllers
                     {
                         return RedirectToAction("Index", "Home");
                     }
+                }
+
+                if (result.IsLockedOut) 
+                {
+                    ModelState.AddModelError(string.Empty, "Conta bloqueda. Tente mais tarde.");
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, "Utilizador ou password inválidos.");
                 }
             }
             return View(model);
