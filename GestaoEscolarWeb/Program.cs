@@ -1,7 +1,27 @@
+using Microsoft.EntityFrameworkCore;
+using GestaoEscolarContext.DataLayer;
+using GestaoEscolarModelo.Models;
+using Microsoft.AspNetCore.Identity;
+using GestaoEscolarContext.DataLayer.Configuration;
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Confirmar página
+builder.Services.AddDbContext<EscolaContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("EscolarContext")));
+
+// Configurte middleware for identity with default password
+builder.Services.AddIdentity<User, IdentityRole>(options =>
+{
+    options.Password.RequiredLength = 5;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireDigit = false;
+    options.Password.RequireUppercase = false;
+}).AddEntityFrameworkStores<EscolaContext>().AddDefaultTokenProviders();
 
 var app = builder.Build();
 
@@ -18,9 +38,30 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+// Configure app to use authentication and authorization
+app.UseAuthentication();
 app.UseAuthorization();
 
+var scopeFactory = app.Services.GetRequiredService<IServiceScopeFactory>();
+using (var scope = scopeFactory.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    await ConfigureIdentity.CriarUtilizadorAdminAsync(services);
+}
+
 app.MapStaticAssets();
+
+
+app.MapAreaControllerRoute(
+    name:"admin",
+    areaName:"Admin",
+    pattern:"Admin/{controller=Home}/{action=Index}/{id?}"
+    );
+
+app.MapControllerRoute(
+    name:"login",
+    pattern:"{controller=Account}/{action=LogIn}"
+    );
 
 app.MapControllerRoute(
     name: "default",

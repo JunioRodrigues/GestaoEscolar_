@@ -6,22 +6,25 @@ namespace GestaoEscolarContext.DataLayer.Configuration
 {
     public class ConfigureIdentity
     {
+        // Criar metodo Task para criar os utizadores
+        // O IServiceProvider, permite obter o UserManager e o RoleManager para a aplicação funcionar com o users e roles.
         public static async Task CriarUtilizadorAdminAsync(IServiceProvider provider)
         {
             var roleManager = provider.GetRequiredService<RoleManager<IdentityRole>>();
             var userManager = provider.GetRequiredService<UserManager<User>>();
 
+            // variavies para armazenar os dados de username, password e role
             string userName = "admin";
-            string password = "admin";
+            string password = "Admin";
             string roleName = "Admin";
 
-            // if role doesn't exist, create it
-            if (await roleManager.FindByIdAsync(roleName) == null)
+            // Caso não exista nenhma entidade ele cria
+            if (await roleManager.FindByNameAsync(roleName) == null)
             {
                 await roleManager.CreateAsync(new IdentityRole(roleName));
             }
 
-            // if username doesn't exist, create it add a role
+            // Caso não exista username ele cria e adiciona a role
             if (await userManager.FindByNameAsync(userName) == null)
             {
                 User user = new User { UserName = userName };
@@ -30,7 +33,6 @@ namespace GestaoEscolarContext.DataLayer.Configuration
                 {
                     await userManager.AddToRoleAsync(user, roleName);
                 }
-
             }
         }
     }

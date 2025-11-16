@@ -6,8 +6,11 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 namespace GestaoEscolarContext.DataLayer;
 
 // Ver pagina 446
-public class GestaoEscolaContext : IdentityDbContext<User>
+public class EscolaContext : IdentityDbContext<User>
 {
+    public EscolaContext(DbContextOptions<EscolaContext> options):base(options)
+    {
+    }
 
     public DbSet<Aluno> Alunos { get; set; }
     public DbSet<Curso> Cursos { get; set; }
@@ -24,7 +27,7 @@ public class GestaoEscolaContext : IdentityDbContext<User>
 
         // This ignore map entity and this not will try require the PK for her.
         modelBuilder.Ignore<Pessoa>();
-        modelBuilder.Ignore<User>();
+        //modelBuilder.Ignore<User>();
 
         modelBuilder.ApplyConfiguration(new ConfigureLocalidades());
         modelBuilder.ApplyConfiguration(new ConfigureCodigosPostais());
@@ -39,8 +42,8 @@ public class GestaoEscolaContext : IdentityDbContext<User>
         modelBuilder.ApplyConfiguration(new ConfigureDisciplinaProfessores());
     }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        optionsBuilder.UseSqlServer("Server=(localdb)\\mssqllocaldb; Database=GestaoEscolar;Trusted_Connection=True;MultipleActiveResultSets=true");
-    }
+    //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    //{
+    //    optionsBuilder.UseSqlServer("Server=(localdb)\\mssqllocaldb; Database=GestaoEscolar;Trusted_Connection=True;MultipleActiveResultSets=true");
+    //}
 }

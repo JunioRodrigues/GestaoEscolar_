@@ -1,8 +1,20 @@
-﻿
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<User> signInManager
+
 @{
     ViewData["Title"] = "Index";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Index</h1>
+@if (signInManager.IsSignedIn(User))
+{
+    
+    <form method="post" asp-action="LogOut" asp-controller="Account">
 
+        <span>@User.Identity?.Name</span>
+
+        <input type="submit" class="btn btn-secondary" />
+
+    </form>
+
+}
