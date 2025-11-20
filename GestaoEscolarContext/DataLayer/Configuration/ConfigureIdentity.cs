@@ -13,26 +13,37 @@ namespace GestaoEscolarContext.DataLayer.Configuration
             var roleManager = provider.GetRequiredService<RoleManager<IdentityRole>>();
             var userManager = provider.GetRequiredService<UserManager<User>>();
 
-            // variavies para armazenar os dados de username, password e role
-            string userName = "admin";
-            string password = "Admin";
-            string roleName = "Admin";
+            // permite criar os diferentes utilizadores
+            var users = new List<(string username, string password, string roleName)>
+            {
+                ("admin", "Admin", "Admin"),
+                ("professor", "Professor", "Professor")
+            };
 
-            // Caso não exista nenhma entidade ele cria
+            foreach (var role in users)
+            {
+                await SeedUsersAndRoles(roleManager, userManager, role.username, role.password, role.roleName);
+            }
+        }
+
+        // metedo auxiliar que permite criar tantos as roles como os utilizadores
+        private static async Task SeedUsersAndRoles(RoleManager<IdentityRole> roleManager, UserManager<User> userManager, string username, string password, string roleName)
+        {
             if (await roleManager.FindByNameAsync(roleName) == null)
             {
                 await roleManager.CreateAsync(new IdentityRole(roleName));
             }
 
-            // Caso não exista username ele cria e adiciona a role
-            if (await userManager.FindByNameAsync(userName) == null)
+            if (await userManager.FindByNameAsync(username) == null)
             {
-                User user = new User { UserName = userName };
+                User user = new User { UserName = username };
                 var result = await userManager.CreateAsync(user, password);
+
                 if (result.Succeeded)
                 {
                     await userManager.AddToRoleAsync(user, roleName);
                 }
+
             }
         }
     }

@@ -1,7 +1,4 @@
-﻿@using Microsoft.AspNetCore.Identity
-@inject SignInManager<User> signInManager
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 <html>
 <head>
@@ -13,19 +10,14 @@
 </head>
 <body>
 
-    @if (signInManager.IsSignedIn(User))
-    {
-        <p>@User.Identity?.Name</p>
-    }
-    else
-    {
-        <p>Anónimo</p>
-    }
     <div class="container-fluid">
         @RenderBody()
     </div>
 
-    <script src="~/scripts/script.min.js"></script>
+
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/popper.js/popper.min.js"></script>
+    <script src="~/lib/bootstrap/js/bootstrap.min.js"></script>
 
 </body>
 </html>

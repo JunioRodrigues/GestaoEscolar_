@@ -7,6 +7,9 @@ using GestaoEscolarContext.DataLayer.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddMemoryCache();
+builder.Services.AddSession();
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
@@ -27,6 +30,19 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
     options.Lockout.AllowedForNewUsers = true;
 
 }).AddEntityFrameworkStores<EscolaContext>().AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    // Tempos de Inatividade
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(1);
+    options.SlidingExpiration = true;
+
+    // Caminhos de Redirecionamento
+    options.LoginPath = "/Account/Login";
+
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+});
 
 var app = builder.Build();
 
@@ -56,6 +72,7 @@ using (var scope = scopeFactory.CreateScope())
 
 app.MapStaticAssets();
 
+app.UseSession();
 
 app.MapAreaControllerRoute(
     name: "admin",

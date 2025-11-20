@@ -3,18 +3,10 @@
 
 @{
     ViewData["Title"] = "Index";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "_MainLayout";
 }
 
 @if (signInManager.IsSignedIn(User))
 {
-    
-    <form method="post" asp-action="LogOut" asp-controller="Account">
-
-        <span>@User.Identity?.Name</span>
-
-        <input type="submit" class="btn btn-secondary" />
-
-    </form>
-
+    <p>Esta dentro</p>
 }

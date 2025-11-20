@@ -22,14 +22,23 @@ namespace GestaoEscolarWeb.Controllers
         }
 
         [HttpGet]
-        public IActionResult LogIn(string returnUrl = "")
+        public async Task<IActionResult> LogIn(string? returnUrl = null)
         {
-            var model = new LoginViewModel { ReturnUrl = returnUrl };
+            var model = new LoginViewModel { ReturnUrl = returnUrl! };
 
-            if (_signInManager.IsSignedIn(User))
+            if (User.Identity!.IsAuthenticated)
             {
+                // obtem a identidade do user
+                User? user = await _userManager.GetUserAsync(User);
+
+                if (User.IsInRole("Admin")) 
+                {
+                    return RedirectToAction("Index", "Home", new { area = "Admin" });
+                }
+
                 return RedirectToAction("Index", "Home");
             }
+
             return View(model);
         }
 
@@ -40,12 +49,18 @@ namespace GestaoEscolarWeb.Controllers
             {
                 var result = await _signInManager.PasswordSignInAsync(model.UserName, model.Password, isPersistent: false, lockoutOnFailure: true);
 
-
                 if (result.Succeeded)
                 {
+                    User? user = await _userManager.GetUserAsync(User);
+
                     if (!string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl))
                     {
-                        return RedirectToAction(model.ReturnUrl);
+                        return Redirect(model.ReturnUrl);
+                    }
+
+                    if (await _userManager.IsInRoleAsync(user!, "Admin"))
+                    {
+                        return RedirectToAction("Index", "Home", new {area="Admin"});
                     }
                     else
                     {
@@ -53,7 +68,7 @@ namespace GestaoEscolarWeb.Controllers
                     }
                 }
 
-                if (result.IsLockedOut) 
+                if (result.IsLockedOut)
                 {
                     ModelState.AddModelError(string.Empty, "Conta bloqueda. Tente mais tarde.");
                 }
@@ -69,7 +84,7 @@ namespace GestaoEscolarWeb.Controllers
         public async Task<IActionResult> LogOut()
         {
             await _signInManager.SignOutAsync();
-            return RedirectToAction("Index", "Account");
+            return RedirectToAction("Index", "Account", new {area=""});
         }
     }
 }
