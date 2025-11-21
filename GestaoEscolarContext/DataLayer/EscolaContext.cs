@@ -1,14 +1,14 @@
 ﻿using GestaoEscolarContext.DataLayer.Configuration;
 using GestaoEscolarModelo.Models;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace GestaoEscolarContext.DataLayer;
 
 // Ver pagina 446
 public class EscolaContext : IdentityDbContext<User>
 {
-    public EscolaContext(DbContextOptions<EscolaContext> options):base(options)
+    public EscolaContext(DbContextOptions<EscolaContext> options) : base(options)
     {
     }
 

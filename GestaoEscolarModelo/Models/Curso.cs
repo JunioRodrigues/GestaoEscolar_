@@ -12,13 +12,13 @@ namespace GestaoEscolarModelo.Models
 
         public int CursoId { get; set; }
 
-        [Display(Name ="Nome do curso")]
-        [Required(ErrorMessage ="Inserir o nome do curso")]
+        [Display(Name = "Nome do curso")]
+        [Required(ErrorMessage = "Inserir o nome do curso")]
         public string Nome { get; set; } = string.Empty;
 
-        [Display(Name ="Sigla")]
-        [Required(ErrorMessage ="Inserir a sigla do curso")]
-        [StringLength(3, ErrorMessage ="Máximo de 3 caracteres")]
+        [Display(Name = "Sigla")]
+        [Required(ErrorMessage = "Inserir a sigla do curso")]
+        [StringLength(3, ErrorMessage = "Máximo de 3 caracteres")]
         public string Sigla { get; set; } = string.Empty;
 
         public virtual ICollection<Turma> Turmas { get; set; }

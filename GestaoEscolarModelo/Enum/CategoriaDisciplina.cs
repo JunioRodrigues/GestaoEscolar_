@@ -7,9 +7,9 @@ public enum CategoriaDisciplina
 
     Sociocultural,
 
-    [Display(Name ="Científica")]
+    [Display(Name = "Científica")]
     Cientifica,
 
-    [Display(Name ="Tecnológica")]
+    [Display(Name = "Tecnológica")]
     Tecnologica
 }

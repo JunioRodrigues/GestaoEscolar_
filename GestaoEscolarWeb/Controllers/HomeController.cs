@@ -5,7 +5,7 @@ namespace GestaoEscolarWeb.Controllers
 {
     public class HomeController : Controller
     {
-        [Authorize(Roles ="Admin, Professor")]
+        [Authorize(Roles = "Admin, Professor")]
         public IActionResult Index()
         {
             return View();

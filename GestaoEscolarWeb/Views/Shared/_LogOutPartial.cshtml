@@ -1,0 +1,15 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<User> signInManager
+@if (signInManager.IsSignedIn(User))
+{
+    <ul class="navbar-nav ms-auto">
+        <li class="nav-item me-3 d-flex align-items-center">
+            <span>Bem vindo, @User.Identity?.Name</span>
+        </li>
+        <li class="nav-item">
+            <form asp-action="LogOut" asp-controller="Account" method="post" asp-area="">
+                <input type="submit" value="Sair" class="btn btn-danger p-1"/>
+            </form>
+        </li>
+    </ul>
+}

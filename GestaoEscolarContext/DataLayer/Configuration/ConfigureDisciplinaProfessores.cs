@@ -16,7 +16,7 @@ public class ConfigureDisciplinaProfessores : IEntityTypeConfiguration<Disciplin
             dp => dp.HasOne<Professor>().WithMany().HasForeignKey("ProfessorId"),
             dp => dp.HasOne<Disciplina>().WithMany().HasForeignKey("DisciplinaId"))
             .HasData(
-            new { DisciplinaId=1, ProfessorId=1 }
+            new { DisciplinaId = 1, ProfessorId = 1 }
             );
     }
 }

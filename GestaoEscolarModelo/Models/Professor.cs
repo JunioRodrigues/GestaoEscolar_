@@ -17,7 +17,7 @@ namespace GestaoEscolarModelo.Models
         [Required(ErrorMessage = "Inserir o nome do aluno")]
         public override string Nome { get; set; } = string.Empty;
 
-        public override DateTime DataNascimento { get; set ; }
+        public override DateTime DataNascimento { get; set; }
 
         [ForeignKey("DisciplinaId")]
         public virtual ICollection<Disciplina> Disciplinas { get; set; }

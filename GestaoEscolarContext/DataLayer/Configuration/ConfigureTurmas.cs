@@ -10,12 +10,12 @@ public class ConfigureTurmas : IEntityTypeConfiguration<Turma>
     {
         // remove cascanding delete with Professor
         // this not allow to delete Professor to lost accidentally data
-        entity.HasOne(t=>t.Professor)
-            .WithMany(t=>t.Turmas)
+        entity.HasOne(t => t.Professor)
+            .WithMany(t => t.Turmas)
             .OnDelete(DeleteBehavior.Restrict);
 
         entity.HasData(
-            new Turma { TurmaId=1, Sigla="MEC", Ano=10, ProfessorId=1, CursoId=1 }
+            new Turma { TurmaId = 1, Sigla = "MEC", Ano = 10, ProfessorId = 1, CursoId = 1 }
             );
     }
 }

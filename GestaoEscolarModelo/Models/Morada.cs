@@ -12,8 +12,8 @@ public class Morada
 
     public int MoradaId { get; set; }
 
-    [Display(Name ="Morada")]
-    [Required(ErrorMessage ="Morada")]
+    [Display(Name = "Morada")]
+    [Required(ErrorMessage = "Morada")]
     public string Nome { get; set; } = string.Empty;
 
     [ForeignKey("CodigoPostalId")]

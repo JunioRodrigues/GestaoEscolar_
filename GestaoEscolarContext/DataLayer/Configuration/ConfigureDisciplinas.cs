@@ -1,7 +1,7 @@
-﻿using GestaoEscolarModelo.Models;
+﻿using GestaoEscolarModelo.Enum;
+using GestaoEscolarModelo.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using GestaoEscolarModelo.Enum;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace GestaoEscolarContext.DataLayer.Configuration;

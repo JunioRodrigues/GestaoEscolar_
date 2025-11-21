@@ -13,15 +13,15 @@ namespace GestaoEscolarModelo.Models
         public int DisciplinaId { get; set; }
         public virtual Disciplina Disciplina { get; set; } = null!;
 
-        [Display(Name ="Nota 1º Teste")]
-        [Required(ErrorMessage ="Inserir a nota")]
+        [Display(Name = "Nota 1º Teste")]
+        [Required(ErrorMessage = "Inserir a nota")]
         public double Nota1 { get; set; }
 
-        [Display(Name ="Nota 2º Teste")]
+        [Display(Name = "Nota 2º Teste")]
         [Required(ErrorMessage = "Inserir a nota")]
         public double Nota2 { get; set; }
 
-        [Display(Name ="Nota 3º Teste")]
+        [Display(Name = "Nota 3º Teste")]
         [Required(ErrorMessage = "Inserir a nota")]
         public double Nota3 { get; set; }
 

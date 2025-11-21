@@ -15,6 +15,6 @@ public class PlanoEstudo
 
     [Display(Name = "Ano Escolar")]
     [Required(ErrorMessage = "Inserir o ano lectivo")]
-    [Range(10, 12, ErrorMessage ="O lectivo corresponde ao ensino secundário. Entre o 10º e o 12º ano ")]
+    [Range(10, 12, ErrorMessage = "O lectivo corresponde ao ensino secundário. Entre o 10º e o 12º ano ")]
     public int Ano { get; set; }
 }

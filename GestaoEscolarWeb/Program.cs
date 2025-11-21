@@ -1,8 +1,8 @@
-using Microsoft.EntityFrameworkCore;
 using GestaoEscolarContext.DataLayer;
+using GestaoEscolarContext.DataLayer.Configuration;
 using GestaoEscolarModelo.Models;
 using Microsoft.AspNetCore.Identity;
-using GestaoEscolarContext.DataLayer.Configuration;
+using Microsoft.EntityFrameworkCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,7 +14,7 @@ builder.Services.AddSession();
 builder.Services.AddControllersWithViews();
 
 // Confirmar página
-builder.Services.AddDbContext<EscolaContext>(options =>options.UseSqlServer(builder.Configuration.GetConnectionString("EscolarContext")));
+builder.Services.AddDbContext<EscolaContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("EscolarContext")));
 
 // Configurte middleware for identity with default password
 builder.Services.AddIdentity<User, IdentityRole>(options =>
@@ -34,7 +34,7 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
 builder.Services.ConfigureApplicationCookie(options =>
 {
     // Tempos de Inatividade
-    options.ExpireTimeSpan = TimeSpan.FromMinutes(1);
+    //options.ExpireTimeSpan = TimeSpan.FromMinutes(1);
     options.SlidingExpiration = true;
 
     // Caminhos de Redirecionamento

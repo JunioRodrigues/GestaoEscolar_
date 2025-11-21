@@ -1,6 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using GestaoEscolarModelo.Enum;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using GestaoEscolarModelo.Enum;
 
 namespace GestaoEscolarModelo.Models
 {
@@ -19,10 +19,10 @@ namespace GestaoEscolarModelo.Models
         [Required(ErrorMessage = "Inserir o nome da disciplina")]
         public string Nome { get; set; } = string.Empty;
 
-        [Required(ErrorMessage ="Inserir a categoria da disciplina")]
+        [Required(ErrorMessage = "Inserir a categoria da disciplina")]
         public CategoriaDisciplina Categoria { get; set; }
 
-        public virtual ICollection <Nota> Notas { get; set; }
+        public virtual ICollection<Nota> Notas { get; set; }
 
         public virtual ICollection<PlanoEstudo> PlanoEstudos { get; set; }
 

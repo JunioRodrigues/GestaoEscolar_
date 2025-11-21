@@ -13,9 +13,9 @@ namespace GestaoEscolarModelo.Models
 
         public int AlunoId { get; set; }
 
-        [Display(Name ="Nome do aluno")]
-        [Required(ErrorMessage ="Inserir o nome do aluno")]
-        public override string Nome { get ; set ; }=string.Empty;
+        [Display(Name = "Nome do aluno")]
+        [Required(ErrorMessage = "Inserir o nome do aluno")]
+        public override string Nome { get; set; } = string.Empty;
 
         [IdadeMinima(15, ErrorMessage = "A idade minima de inscrição é de 15 anos")]
         public override DateTime DataNascimento { get; set; }

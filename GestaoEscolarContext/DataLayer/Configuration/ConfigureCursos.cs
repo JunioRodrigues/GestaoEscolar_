@@ -11,7 +11,7 @@ public class ConfigureCursos : IEntityTypeConfiguration<Curso>
 
         // seed initial data
         entity.HasData(
-            new Curso { CursoId=1, Nome="Mecatrónica", Sigla="MEC"}
+            new Curso { CursoId = 1, Nome = "Mecatrónica", Sigla = "MEC" }
             );
     }
 }

@@ -31,7 +31,7 @@ namespace GestaoEscolarWeb.Controllers
                 // obtem a identidade do user
                 User? user = await _userManager.GetUserAsync(User);
 
-                if (User.IsInRole("Admin")) 
+                if (User.IsInRole("Admin"))
                 {
                     return RedirectToAction("Index", "Home", new { area = "Admin" });
                 }
@@ -60,7 +60,7 @@ namespace GestaoEscolarWeb.Controllers
 
                     if (await _userManager.IsInRoleAsync(user!, "Admin"))
                     {
-                        return RedirectToAction("Index", "Home", new {area="Admin"});
+                        return RedirectToAction("Index", "Home", new { area = "Admin" });
                     }
                     else
                     {
@@ -84,7 +84,7 @@ namespace GestaoEscolarWeb.Controllers
         public async Task<IActionResult> LogOut()
         {
             await _signInManager.SignOutAsync();
-            return RedirectToAction("Index", "Account", new {area=""});
+            return RedirectToAction("Index", "Account", new { area = "" });
         }
     }
 }

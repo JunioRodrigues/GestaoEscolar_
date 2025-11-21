@@ -13,7 +13,7 @@ public class ConfigurePlanosEstudos : IEntityTypeConfiguration<PlanoEstudo>
 
         //seed intial data
         entity.HasData(
-            new PlanoEstudo { CursoId=1, DisciplinaId=1, Ano=10}
+            new PlanoEstudo { CursoId = 1, DisciplinaId = 1, Ano = 10 }
             );
 
     }

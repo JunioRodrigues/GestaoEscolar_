@@ -10,7 +10,7 @@ public class ConfigureLocalidades : IEntityTypeConfiguration<Localidade>
     {
         // seed inital data
         entity.HasData(
-            new Localidade { LocalidadeId=1, Nome="Vila Nova de Gaia"}
+            new Localidade { LocalidadeId = 1, Nome = "Vila Nova de Gaia" }
             );
     }
 }
