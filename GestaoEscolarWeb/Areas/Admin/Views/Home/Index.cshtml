@@ -1,7 +1,19 @@
-﻿@using Microsoft.AspNetCore.Identity
+﻿@model AdminDashBoardViewModel
+
+@using Microsoft.AspNetCore.Identity
 @inject SignInManager<User> signInManager
 @{
     ViewData["Title"] = "Index";
 }
 
-<p class="text-dark">@User.Identity?.Name</p>
+<div class="row caixa mt-4">
+
+    <div class="col-12 col-md-6 col-xl-3">
+        <vc:card title="Total de Estudantes" count="@Model.TotalAlunos" icon-class="fa-solid fa-people-group" text-class-css="text-primary"></vc:card>
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-3">
+        <vc:card title="Total de Turmas" count="@Model.TotalCursos"></vc:card>
+    </div>
+
+</div>

@@ -1,0 +1,43 @@
+﻿@model CardViewModel
+
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <div class="fw-bold fs-5 text-black">@Model.Title</div>
+
+                @if (!Model.Count.HasValue)
+                {
+                    <div class="fw-lighter fs-5">
+                        &nbsp;
+                    </div>
+                }
+                else if (Model.Count.Value == 0)
+                {
+                    <div class="fw-lighter fs-5 text-danger">
+                        Nenhum
+                    </div>
+                }
+                else
+                {
+                    <div class="fw-lighter fs-5">
+                        @Model.Count.Value
+                    </div>
+                }
+
+            </div>
+            <div>
+                @if (!string.IsNullOrEmpty(Model.IconClass))
+                {
+                    <i class="@Model.IconClass fa-2x @Model.TextColorClass"></i>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="float-end">
+            <info action="Index" controller="Home"></info>
+        </div>
+
+    </div>
+</div>

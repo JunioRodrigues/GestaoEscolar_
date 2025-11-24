@@ -1,5 +1,7 @@
 using GestaoEscolarContext.DataLayer;
 using GestaoEscolarContext.DataLayer.Configuration;
+using GestaoEscolarContext.DataLayer.IRepository;
+using GestaoEscolarContext.DataLayer.Repositories;
 using GestaoEscolarModelo.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -15,6 +17,9 @@ builder.Services.AddControllersWithViews();
 
 // Confirmar página
 builder.Services.AddDbContext<EscolaContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("EscolarContext")));
+
+// regista o Repository como servico
+builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
 // Configurte middleware for identity with default password
 builder.Services.AddIdentity<User, IdentityRole>(options =>
