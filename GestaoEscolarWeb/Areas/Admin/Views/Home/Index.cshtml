@@ -6,14 +6,26 @@
     ViewData["Title"] = "Index";
 }
 
-<div class="row caixa mt-4">
+<div class="row caixa mt-4 g-2">
 
-    <div class="col-12 col-md-6 col-xl-3">
-        <vc:card title="Total de Estudantes" count="@Model.TotalAlunos" icon-class="fa-solid fa-people-group" text-class-css="text-primary"></vc:card>
+    @*Card alunos*@
+    <div class="col-6">
+        <vc:card title="Total de alunos" count="@Model.TotalAlunos" icon-class="fa-solid fa-people-group" text-class-css="fa-2x text-primary"></vc:card>
     </div>
 
-    <div class="col-12 col-md-6 col-xl-3">
-        <vc:card title="Total de Turmas" count="@Model.TotalCursos"></vc:card>
+    @*Card Professores*@
+    <div class="col-6">
+        <vc:card title="Total de professores" count="@Model.TotalProfessores" icon-class="fa-solid fa-people-group" text-class-css="fa-2x text-primary"></vc:card>
+    </div>
+
+    @*Card Professores*@
+    <div class="col-6">
+        <vc:card title="Total de cursos" count="@Model.TotalCursos" icon-class="fa-solid fa-people-group" text-class-css="fa-2x text-primary"></vc:card>
+    </div>
+
+    @*Card Turmas*@
+    <div class="col-6">
+        <vc:card title="Total de turmas" count="@Model.TotalTurmas" icon-class="fa-solid fa-people-group" text-class-css="fa-2x text-primary"></vc:card>
     </div>
 
 </div>
